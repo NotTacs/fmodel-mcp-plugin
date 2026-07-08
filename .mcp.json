@@ -1,9 +1,11 @@
 {
   "mcpServers": {
     "fmodel": {
-      "command": "dotnet",
+      "command": "powershell",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/server/bin/Release/net10.0/FModelMcpServer.dll"
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${CLAUDE_PLUGIN_ROOT}/server/ensure-built.ps1"
       ],
       "env": {
         "FMODEL_MCP_LOG_LEVEL": "Information"
