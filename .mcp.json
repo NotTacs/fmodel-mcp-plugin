@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "fmodel": {
+      "command": "dotnet",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/bin/Release/net10.0/FModelMcpServer.dll"
+      ],
+      "env": {
+        "FMODEL_MCP_LOG_LEVEL": "Information"
+      }
+    }
+  }
+}
