@@ -1,0 +1,18 @@
+{
+  "name": "fmodel-marketplace",
+  "owner": {
+    "name": "NotTacs"
+  },
+  "description": "Marketplace for fmodel-tools - browse FModel game archives, search packages, decompile Blueprints, read assets as JSON, and export meshes from Claude Code.",
+  "plugins": [
+    {
+      "name": "fmodel-tools",
+      "source": "./",
+      "description": "Browse FModel game archives, search packages, decompile Blueprints, read assets as JSON, and export meshes directly from Claude Code.",
+      "author": {
+        "name": "NotTacs"
+      },
+      "keywords": ["fmodel", "unreal-engine", "cue4parse", "game-modding"]
+    }
+  ]
+}
