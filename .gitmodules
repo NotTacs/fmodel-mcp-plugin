@@ -1,0 +1,3 @@
+[submodule "server/vendor/CUE4Parse"]
+	path = server/vendor/CUE4Parse
+	url = https://github.com/FabianFG/CUE4Parse

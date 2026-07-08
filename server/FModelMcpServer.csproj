@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <!-- Must match the TargetFramework CUE4Parse/CUE4Parse-Conversion build against (see
-         ..\..\FModel\CUE4Parse\Directory.Build.props). Requires the .NET 10 SDK. -->
+         vendor\CUE4Parse\Directory.Build.props). Requires the .NET 10 SDK. -->
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -13,11 +13,17 @@
     <RootNamespace>FModelMcpServer</RootNamespace>
   </PropertyGroup>
 
-  <!-- Absolute path to the FModel checkout. Override with
-       `dotnet build -p:FModelRepoRoot=D:\path\to\FModel` if your clone lives elsewhere. -->
-  <PropertyGroup>
-    <FModelRepoRoot Condition="'$(FModelRepoRoot)' == ''">C:\Users\Adam\Documents\GitHub\FModel</FModelRepoRoot>
-  </PropertyGroup>
+  <!-- The vendored submodule contains its own project files (CUE4Parse, CUE4Parse-Conversion,
+       CUE4Parse.Tests, CUE4Parse.Example, ...). Without this, the SDK's default **/*.cs glob for
+       THIS project would also sweep up and try to compile their files directly (causing duplicate-type
+       warnings and missing-xunit-reference errors from CUE4Parse.Tests) alongside the ProjectReferences
+       below, which already compile CUE4Parse/CUE4Parse-Conversion correctly in their own context. -->
+  <ItemGroup>
+    <Compile Remove="vendor\**" />
+    <Content Remove="vendor\**" />
+    <EmbeddedResource Remove="vendor\**" />
+    <None Remove="vendor\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="ModelContextProtocol" Version="1.4.0" />
@@ -25,11 +31,13 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
-  <!-- Reused directly from FModel's own repo instead of re-implementing UE parsing/export.
-       Both are plain .NET libraries (no WPF/UI dependency), so they can be referenced headlessly. -->
+  <!-- Reused directly from FModel's own parsing/export engine instead of re-implementing it.
+       Vendored as a git submodule (vendor/CUE4Parse, pinned to the same commit FModel itself uses)
+       so building this plugin never requires a separate FModel checkout. Both are plain .NET
+       libraries (no WPF/UI dependency), so they can be referenced headlessly. -->
   <ItemGroup>
-    <ProjectReference Include="$(FModelRepoRoot)\CUE4Parse\CUE4Parse\CUE4Parse.csproj" />
-    <ProjectReference Include="$(FModelRepoRoot)\CUE4Parse\CUE4Parse-Conversion\CUE4Parse-Conversion.csproj" />
+    <ProjectReference Include="vendor\CUE4Parse\CUE4Parse\CUE4Parse.csproj" />
+    <ProjectReference Include="vendor\CUE4Parse\CUE4Parse-Conversion\CUE4Parse-Conversion.csproj" />
   </ItemGroup>
 
 </Project>
